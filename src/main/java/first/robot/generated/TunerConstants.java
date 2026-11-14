@@ -1,3 +1,4 @@
+# Constants generated for Hendrix 2026 SystemCore
 package first.robot.generated;
 
 import static org.wpilib.units.Units.*;
@@ -106,6 +107,7 @@ public class TunerConstants {
 
     public static final SwerveDrivetrainConstants DrivetrainConstants = new SwerveDrivetrainConstants()
         .withCANBusName(kCANBus.getName())
+        //.withNetwork(kCANBus) // Use this if issue with above
         .withPigeon2Id(kPigeonId)
         .withPigeon2Configs(pigeonConfigs);
 
