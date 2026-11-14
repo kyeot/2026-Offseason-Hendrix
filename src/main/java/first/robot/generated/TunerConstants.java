@@ -1,4 +1,4 @@
-# Constants generated for Hendrix 2026 SystemCore
+// Constants generated for Hendrix 2026 SystemCore
 package first.robot.generated;
 
 import static org.wpilib.units.Units.*;
