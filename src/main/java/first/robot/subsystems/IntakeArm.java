@@ -10,6 +10,7 @@ import com.ctre.phoenix6.signals.FeedbackSensorSourceValue;
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
+import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.StatusCode;
 import com.ctre.phoenix6.configs.Slot0Configs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
@@ -25,7 +26,7 @@ public class IntakeArm extends SubsystemBase{
 
     public IntakeArm() {
        
-       // intakeArm = new TalonFX(51);
+       intakeArm = new TalonFX(51, CANBus.systemcore(1));
 
         intakeArmConfig = new TalonFXConfiguration(); 
 
@@ -87,10 +88,10 @@ public class IntakeArm extends SubsystemBase{
     } 
 
     public void ArmIntakePos() {
-        //TODO set later
+        intakeArm. setControl(m_mmReq.withPosition(.4).withSlot(0))
     }
 
-    public void ArmStowedPos() {
-        //TODO set later
+    public void ArmStowedPos() {)
+        intakeArm. setControl(m_mmReq.withPosition(.2).withSlot(0))
     }
 }
