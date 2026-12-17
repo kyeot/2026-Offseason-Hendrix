@@ -5,12 +5,14 @@ import first.robot.Constants;
 
 import com.ctre.phoenix6.CANBus;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.SparkBase.PersistMode;
+//import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.config.SparkBaseConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
-import com.revrobotics.spark.SparkBase.ResetMode;
+//import com.revrobotics.spark.SparkBase.ResetMode;
+import com.revrobotics.ResetMode;
+import com.revrobotics.PersistMode;
 
 public class NoteLauncher extends SubsystemBase{
     private SparkMax m_leadShooterMotor;
@@ -24,13 +26,38 @@ public class NoteLauncher extends SubsystemBase{
 
         
         // Try SparkMaxConfig.Presets().REV_NEO;
-        SparkMaxConfig leadShooterMotorConfig = new SparkMaxConfig().smartCurrentLimit(60);
-        leadShooterMotorConfig.
-            .smartCurrentlimit(40)
+        SparkMaxConfig leadShooterMotorConfig = new SparkMaxConfig();
+        leadShooterMotorConfig
+            .smartCurrentLimit(40)
             .inverted(true)
-            .IdleMode(IdleMode.kBrake);
+            .idleMode(IdleMode.kBrake);
+
+
+        SparkMaxConfig followShooterMotorConfig = new SparkMaxConfig();
+        followShooterMotorConfig
+            .smartCurrentLimit(40)
+            .idleMode(IdleMode.kBrake)
+            .follow(m_leadShooterMotor, true);
+        m_leadShooterMotor.configure(leadShooterMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+        m_followShooterMotor.configure(followShooterMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+
+
     }
 
+public void shootnotes() {
+    m_leadShooterMotor.setThrottle(Constants.ShooterConstants.shootSpeed);
+}
 
+public void stopMotor() {
+    m_leadShooterMotor.setThrottle(0);
+}
 
+@Override
+public void periodic() {
+
+}
+@Override
+public void simulationPeriodic () {
+
+}
 }
