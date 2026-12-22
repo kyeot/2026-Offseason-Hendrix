@@ -6,10 +6,16 @@ package first.robot.commands;
 
 import org.wpilib.command2.Command;
 
+import first.robot.subsystems.IntakeArm;
+
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
 public class ArmShootPos extends Command {
+
+  private final IntakeArm intakeArm;
   /** Creates a new ArmShootPos. */
-  public ArmShootPos() {
+   public ArmShootPos(IntakeArm intakeArm) {
+    this.intakeArm = intakeArm;
+    addRequirements(intakeArm);
     // Use addRequirements() here to declare subsystem dependencies.
   }
 
@@ -19,7 +25,9 @@ public class ArmShootPos extends Command {
 
   // Called every time the scheduler runs while the command is scheduled.
   @Override
-  public void execute() {}
+  public void execute() {
+    intakeArm.ArmStowedPos();
+  }
 
   // Called once the command ends or is interrupted.
   @Override

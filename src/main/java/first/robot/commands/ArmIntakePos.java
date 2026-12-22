@@ -16,6 +16,7 @@ public class ArmIntakePos extends Command {
 
   public ArmIntakePos(IntakeArm intakeArm) {
     this.intakeArm = intakeArm;
+    addRequirements(intakeArm);
     // Use addRequirements() here to declare subsystem dependencies.
   }
 
